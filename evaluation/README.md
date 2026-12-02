@@ -226,7 +226,9 @@ Generate one video per case from `first_frames/<case_id>.png` and the case promp
 identical to `catalog.json` → `task_description`). Models that take control signals may also use the three control
 videos, the 3-D hand joints (`hands/`) and the camera trajectory (`camera/`); never the reference video. Report which
 inputs were used and compare only runs with the same inputs (see the
-[dataset card](https://huggingface.co/datasets/EmbodiedCity/HandWorldBench#benchmark-protocol)). Name each file `<case_id>.mp4` (`.mov`, `.mkv`, `.avi` also accepted) and
+[dataset card](https://huggingface.co/datasets/EmbodiedCity/HandWorldBench#benchmark-protocol)). The short prompt
+describes one operation inside an annotated action window; text-to-video models may also use the dataset's
+full-clip or timed segment captions as text input (see the dataset card). Name each file `<case_id>.mp4` (`.mov`, `.mkv`, `.avi` also accepted) and
 put them in one folder. By default the evaluator assumes the **reference-native protocol**: same width × height as
 the reference and the complete clip; if the frame rate or length differs, it maps time uniformly from first to last
 decoded frame; if only the size differs, it assumes a full-frame resize. Anything else (crop, pad, undistortion,
